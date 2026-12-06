@@ -1,7 +1,7 @@
 // smejj.com — UI-Uebersetzung Русский (Quellsprache Deutsch als Schluessel).
 // Abschnitts-Kommentare am 22.09.2026 entfernt (800-Zeilen-Regel) — die Herkunft jedes Schluessels steht im Git-Verlauf.
 // 23.09.2026: der Block vor "...zusatz" wanderte an den Anfang von ru-2.js (Datei stand bei 788 Zeilen); Rangfolge unveraendert.
-import zusatz from "./ru-2.js?v=2026120301";
+import zusatz from "./ru-2.js?v=2026120302";
 
 export default {
   // Video abgelaufen (IDrive e2, 24.09.2026)
@@ -535,5 +535,5 @@ export default {
   "Szenen entstehen": "Создаём сцены",
   "Bewegung": "Движение",
   "Video wird fertig": "Видео почти готово",
-  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "Загрузка началась – файл скоро появится в папке «Загрузки».",
+  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "Загрузка началась – файл скоро появится в папке «Загрузки»."
 };

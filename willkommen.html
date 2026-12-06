@@ -61,16 +61,16 @@
        und als erstes, damit sie nicht fuer einen Moment sichtbar sind — mit
        defer stuenden sie im Video des Pruefers. -->
   <script src="/assets/ios-preise-aus.js?v=1"></script>
-  <script src="/assets/willkommen-sprache.js?v=6" defer></script>
+  <script src="/assets/willkommen-sprache.js?v=7" defer></script>
   <!-- Die erste Frage OHNE Konto (21.09.2026). Laedt VOR dem Fokus-Skript,
        damit window.smejjGastFrage beim ersten Absenden schon steht. -->
-  <script src="/assets/gast-frage.js?v=46" defer></script>
-  <script src="/assets/willkommen-fokus.js?v=w6" defer></script>
+  <script src="/assets/gast-frage.js?v=47" defer></script>
+  <script src="/assets/willkommen-fokus.js?v=w7" defer></script>
   <!-- Vollbild-Heilung fuer die installierte App (2026-09-07): dieselbe Datei wie in
        index.html (gleiche Marke, eine Instanz). Als Web-App oeffnet "/" abgemeldet
        diese Seite; die Tastatur des Probier-Felds loest denselben WebKit-Fehler aus
        (Layout-Viewport bleibt klein, schwarzer Balken unten). -->
-  <script src="/assets/pwa-schnellstart.js?v=2026120301" type="module"></script>
+  <script src="/assets/pwa-schnellstart.js?v=2026120302" type="module"></script>
   <!-- Besucher-Puls (Autopilot Nr. 81): EINE Strichliste je Sitzung, ohne Cookie
        und ohne Kennung. Ohne diese Zahl ist "es kommt niemand" nicht von
        "niemand kann melden" zu unterscheiden. -->
@@ -79,8 +79,8 @@
        bekam keinen Service Worker und sah offline die Fehlerseite des Browsers.
        Registriert den schmalen Service Worker (~19 KB statt 2 MB) und zeigt
        das Offline-Band der App nach einer echten Netzprobe. -->
-  <script src="/assets/willkommen-offline.js?v=2026120301" type="module"></script>
-  <script type="module" src="/assets/willkommen-composer.js?v=2026120301"></script>
+  <script src="/assets/willkommen-offline.js?v=2026120302" type="module"></script>
+  <script type="module" src="/assets/willkommen-composer.js?v=2026120302"></script>
   <style>
     /* Apple 3.1.1: alles mit data-nur-web verschwindet in der iOS-Huelle
        (ios-preise-aus.js setzt das Attribut am <html>). */
@@ -246,8 +246,11 @@
       display: flex; gap: 18px; flex-wrap: wrap;
     }
     footer a { text-decoration: none; }
+    /* v1160 (Freigabe B, A4): Klickflaeche der Fusszeilen-Links ab 641 px mindestens 24 px hoch (vorher 22),
+       Innenabstand gleicht der negative Rand aus – Anordnung und Aussehen bleiben pixelgleich. Handy: schon 44 px. */
+    @media (min-width: 641px) { footer a { padding-block: 2px; margin-block: -2px; } }
   </style>
-  <link id="composerEingabeStil" rel="stylesheet" href="/assets/composer-eingabe.css?v=2026120301">
+  <link id="composerEingabeStil" rel="stylesheet" href="/assets/composer-eingabe.css?v=2026120302">
 </head>
 <body>
   <header class="leiste">
@@ -335,14 +338,14 @@
       <button type="button" data-fokus="bilder">Bilder</button>
       <button type="button" data-fokus="video">Videos</button>
     </div>
-    <p class="fokus-satz" id="fokusSatz">Chat, Websuche, Dateien und Sprache sind in jedem Plan unbegrenzt.</p>
+    <p class="fokus-satz" id="fokusSatz">In der Aufbauphase haben alle Pläne dieselben Funktionen und dieselben Grenzen.</p>
     <div class="plaene">
       <div class="plan">
         <span class="stufe">Frei</span>
         <span class="preis">0&nbsp;€ <small>/ Monat</small></span>
         <ul>
           <li>Chat, Websuche, Dateien, Sprache</li>
-          <li>Alle Funktionen — auch Bild und Video</li>
+          <li>Bilder und Foto-Videos mit kostenlosem Konto</li>
           <li>Keine Kreditkarte nötig</li>
         </ul>
         <a class="knopf cyan" href="/auth/register/">Kostenlos starten</a>
@@ -351,9 +354,8 @@
         <span class="stufe">smejj Plus · beliebteste Wahl</span>
         <span class="preis">9&nbsp;€ <small>/ Monat</small></span>
         <ul>
-          <li>Alles aus Frei sowie:</li>
-          <li>1 000 Nachrichten im Monat</li>
-          <li>100 Bilder und 10 Foto-Videos im Monat</li>
+          <li>Gleiche Funktionen und Grenzen wie Frei</li>
+          <li>Unterstützt Betrieb und Ausbau von smejj</li>
         </ul>
         <a class="knopf" href="/auth/register/?plan=plus">Plus nehmen</a>
       </div>
@@ -361,8 +363,8 @@
         <span class="stufe">smejj Pro</span>
         <span class="preis">19&nbsp;€ <small>/ Monat</small></span>
         <ul>
-          <li>Alles aus Plus sowie:</li>
-          <li>5 000 Nachrichten, 400 Bilder und 40 Foto-Videos im Monat</li>
+          <li>Gleiche Funktionen und Grenzen wie Frei</li>
+          <li>Unterstützt Betrieb und Ausbau von smejj</li>
         </ul>
         <a class="knopf" href="/auth/register/?plan=pro">Pro nehmen</a>
       </div>
@@ -370,12 +372,13 @@
         <span class="stufe">smejj Max</span>
         <span class="preis">39&nbsp;€ <small>/ Monat</small></span>
         <ul>
-          <li>Alles aus Pro sowie:</li>
-          <li>15 000 Nachrichten, 1 500 Bilder und 150 Foto-Videos im Monat</li>
+          <li>Gleiche Funktionen und Grenzen wie Frei</li>
+          <li>Unterstützt Betrieb und Ausbau von smejj</li>
         </ul>
         <a class="knopf" href="/auth/register/?plan=max">Max nehmen</a>
       </div>
     </div>
+    <p class="hinweis">Grenzen in allen Plänen: Chat bis 20 Nachrichten pro Minute · Websuche bis 20 Suchen pro Minute · Dateien bis 25 MB je Datei, Projekte bis 50 Dateien · Diktat bis 30 Aufnahmen auf einmal, danach 240 pro Stunde · Bilder bis 10 auf einmal, danach 20 pro Stunde · Foto-Videos eins nach dem anderen. Ohne Konto: Chat zum Ausprobieren; Bilder, Anhänge und gespeicherter Verlauf mit kostenlosem Konto.</p>
     <p class="hinweis">Monatlich kündbar, kein Kleingedrucktes. Abgeschlossen und verwaltet wird nach der kostenlosen Anmeldung unter „Mein Plan“.</p>
   </section>
 

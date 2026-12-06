@@ -1,7 +1,7 @@
 // smejj.com — UI-Uebersetzung العربية (Quellsprache Deutsch als Schluessel, RTL).
 // Abschnitts-Kommentare am 22.09.2026 entfernt (800-Zeilen-Regel) — die Herkunft jedes Schluessels steht im Git-Verlauf.
 // 23.09.2026: der Block vor "...zusatz" wanderte an den Anfang von ar-2.js (Datei stand bei 788 Zeilen); Rangfolge unveraendert.
-import zusatz from "./ar-2.js?v=2026120301";
+import zusatz from "./ar-2.js?v=2026120302";
 
 export default {
   // Video abgelaufen (IDrive e2, 24.09.2026)
@@ -535,5 +535,5 @@ export default {
   "Szenen entstehen": "إنشاء المشاهد",
   "Bewegung": "الحركة",
   "Video wird fertig": "إنهاء الفيديو",
-  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "بدأ التنزيل – سيظهر الملف بعد لحظات في «التنزيلات».",
+  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "بدأ التنزيل – سيظهر الملف بعد لحظات في «التنزيلات»."
 };

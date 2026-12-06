@@ -7,14 +7,14 @@
 // (alte App, Safari), bleibt alles wie bisher: keine Preise, kein Kauf.
 // Ablauf: Kauf in der App mit Konto-Token -> signierter Beleg -> smejj-Server prüft ihn bei Apple-
 // Zertifikaten und stellt das Konto um. Die Seite selbst schaltet nie etwas frei.
-import { API_ORIGIN } from "./config.js?v=2026120301";
-import { t } from "./i18n/ui.js?v=2026120301";
+import { API_ORIGIN } from "./config.js?v=2026120302";
+import { t } from "./i18n/ui.js?v=2026120302";
 
 const TOKEN_KEY = "smejj.auth.accessToken.v1"; // wie account-sessions.js
 export const APPLE_PRODUKTE = Object.freeze([
-  { id: "com.smejj.app.plus", plan: "plus", name: "Plus", vorteile: ["1 000 Nachrichten", "100 Bilder", "10 Foto-Videos (bis 10 Sek.)", "Premium-Stimme"], beliebt: true },
-  { id: "com.smejj.app.pro", plan: "pro", name: "Pro", vorteile: ["5 000 Nachrichten", "400 Bilder", "40 Foto-Videos (bis 10 Sek.)", "Premium-Stimme & Projekte"] },
-  { id: "com.smejj.app.max", plan: "max", name: "Max", vorteile: ["15 000 Nachrichten", "1 500 Bilder", "150 Foto-Videos (bis 10 Sek.)", "Früher Zugriff & direkter Support"] }
+  { id: "com.smejj.app.plus", plan: "plus", name: "Plus", vorteile: ["Gleiche Funktionen und Grenzen wie Free", "Unterstützt Betrieb und Ausbau von smejj"], beliebt: true },
+  { id: "com.smejj.app.pro", plan: "pro", name: "Pro", vorteile: ["Gleiche Funktionen und Grenzen wie Free", "Unterstützt Betrieb und Ausbau von smejj"] },
+  { id: "com.smejj.app.max", plan: "max", name: "Max", vorteile: ["Gleiche Funktionen und Grenzen wie Free", "Unterstützt Betrieb und Ausbau von smejj"] }
 ]);
 const APPLE_EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 

@@ -1,5 +1,5 @@
-import { AI_MODES } from "./providers.js?v=2026120301";
-import { evaluateAiCost } from "./costGuard.js?v=2026120301";
+import { AI_MODES } from "./providers.js?v=2026120302";
+import { evaluateAiCost } from "./costGuard.js?v=2026120302";
 
 export function detectLocalBrowserAi({ navigatorRef = globalThis.navigator } = {}) {
   const localCapable = Boolean(navigatorRef?.gpu);

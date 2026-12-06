@@ -24,7 +24,7 @@
         <img src="/icons/smejj_icon.svg" alt="smejj.com" width="2000" height="1532">
       </a>
       <h1>Privacy policy</h1>
-      <p>Version: 25 October 2026</p>
+      <p>Version: 3 December 2026</p>
 
       <p class="note">
         This is a courtesy translation for readers who do not speak German. Only the
@@ -46,11 +46,13 @@
 
       <h2>2. Overview</h2>
       <p>
-        smejj.com is deliberately built to collect as little data as possible. No analytics
-        or tracking services are used, no advertising is shown, and no data is processed for
-        marketing purposes. Project data, settings and working data are stored locally in
-        your browser wherever possible (IndexedDB/OPFS) and do not leave your device unless
-        you switch on a sync feature.
+        smejj.com is deliberately designed to collect as little data as possible. No analytics
+        or tracking services are used, no ads are shown and no data is processed for marketing.
+        Settings, drafts and local project data are stored in your browser wherever possible
+        (see section 6). For answers, search, voice, images and videos, our own services process
+        your requests mostly on our own hardware with our own models (section 9). Third-party AI
+        providers only receive your request if you explicitly choose “Auto” in the model menu
+        (section 9.2).
       </p>
 
       <h2>3. Hosting (GitHub Pages)</h2>
@@ -65,24 +67,43 @@
         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub privacy statement</a>.
       </p>
 
-      <h2>4. Signing in with Google (Google Sign-In)</h2>
+      <h2>4. Signing in</h2>
       <p>
-        Google Sign-In, a service of Google Ireland Limited, Gordon House, Barrow Street,
-        Dublin 4, Ireland, is used for logging in. When you sign in, smejj.com receives a
-        signed ID token from Google containing your email address and your name. This data
-        is used solely for authentication. The legal basis is Art. 6(1)(b) GDPR (providing
-        the user account). Further information:
-        <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.
+        You can sign in to an account in several ways. We receive your e-mail address and, if you
+        share it, your name; we use this data only for your account. Legal basis: Art. 6(1)(b) GDPR
+        (providing the user account).
+      </p>
+      <ul>
+        <li><strong>Google:</strong> Google Sign-In by Google Ireland Limited, Gordon House, Barrow
+          Street, Dublin 4, Ireland. Google sends a signed sign-in token with your e-mail address and
+          name. <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.</li>
+        <li><strong>Apple:</strong> “Sign in with Apple” (Apple Inc., USA, or Apple Distribution
+          International Ltd., Ireland). Apple sends an identifier and your e-mail address, or a relay
+          address if you choose. <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple privacy policy</a>.</li>
+        <li><strong>GitHub:</strong> sign-in via GitHub (GitHub, Inc., USA). GitHub sends your e-mail
+          address and profile details.
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub privacy statement</a>.</li>
+        <li><strong>E-mail:</strong> sign-in with e-mail address and password or with a sign-in
+          link. We send confirmation and sign-in e-mails via
+          Google Gmail (Google LLC, USA).</li>
+        <li><strong>Passkey:</strong> sign-in with a passkey on your device. The private key stays
+          on your device; we only store the public key.</li>
+      </ul>
+      <p>
+        Any transfer to the USA is based on the EU-US Data Privacy Framework (Art. 45 GDPR) where
+        the provider is certified, otherwise on standard contractual clauses (Art. 46(2)(c) GDPR).
       </p>
 
       <h2>5. Cookies and session data</h2>
       <p>
-        smejj.com does not set any cookies. After a successful login, an access token is
-        stored in your browser's local storage (localStorage) and secures your session; it
-        is used solely for requests to our own services and is removed when you log out.
-        No tracking takes place. This local storage is technically necessary for signed-in
-        operation, so no consent is required for it (section 25(2) no. 2 TDDDG). For that
-        reason no cookie banner is shown.
+        After you sign in, our service api.smejj.com sets a technically necessary session cookie
+        (<code>smejj_session</code>; only over encrypted connections, not readable by scripts). It
+        is valid for 7 days, or up to 180 days for a permanent sign-in or a sign-in with Google, and
+        is deleted when you sign out. In addition, the app stores an access token and your settings
+        in your browser's local storage (localStorage). Both serve only the signed-in operation and
+        requests to our own services; there is no tracking. This storage is technically required;
+        no consent is needed for it (Section 25(2) no. 2 TDDDG). This is why no cookie banner is
+        shown.
       </p>
 
       <h2>6. Local storage in the browser</h2>
@@ -119,69 +140,95 @@
 
       <h2>8. Cloud storage (IDrive e2)</h2>
       <p>
-        If sync or storage features are enabled, project data is stored in an S3-compatible
-        object store (IDrive e2). Access is exclusively via short-lived signed URLs. The
-        legal basis is Art. 6(1)(b) GDPR. Further information:
-        <a href="https://www.idrive.com/e2/privacy" rel="noopener">IDrive privacy notice</a>.
+        For the chat history in your account (section 6a), images and videos you create, project
+        files, subscription status and backups we use the S3-compatible object storage IDrive e2 of
+        IDrive Inc., USA (storage region USA). The data is kept separately per account. Your browser
+        loads images and videos directly from IDrive e2 via short-lived signed addresses; IDrive
+        sees your IP address in the process. Media no longer used by any chat or the trash are
+        deleted automatically. Legal basis: Art. 6(1)(b) GDPR. The transfer to the USA is based on
+        standard contractual clauses (Art. 46(2)(c) GDPR).
+        <a href="https://www.idrive.com/privacy" rel="noopener">IDrive privacy notice</a>.
       </p>
 
-      <h2>9. Server infrastructure (Zeabur and Salad)</h2>
+      <h2>9. Our servers, AI models and data sources</h2>
+      <h3>9.1 Servers</h3>
       <p>
-        When you use signed-in features (chat, voice mode, coding jobs, account management),
-        our own services process your requests on rented infrastructure:
+        Requests to api.smejj.com (chat, search, voice, images, videos, account) are received by a
+        rented server from SSD Nodes (location Los Angeles, USA). It processes some of
+        them itself (e.g. built-in browser, fallback operation) and otherwise forwards them over an
+        encrypted connection to the operator's own computer in Germany, where our models run. We process your request, the history needed for it and technically necessary
+        connection data (e.g. IP address for abuse protection and overload limits). Legal basis:
+        Art. 6(1)(b) GDPR, for abuse protection Art. 6(1)(f) GDPR. The domain smejj.com is managed
+        at Spaceship (USA); only name lookups are answered there, no content.
       </p>
+      <h3>9.2 AI answers</h3>
       <p>
-        <strong>Zeabur</strong> (Zeabur Pte. Ltd.) runs the control server (login, account
-        data retrieval, job management) and the chat and voice bridge of smejj.com on a permanently rented server (Tencent Cloud infrastructure, located in
-        the USA). The contents of your chat and voice requests are processed, together with
-        technically necessary connection data.
-      </p>
-      <p>
-        <strong>Salad Technologies, Inc.</strong> (USA) may provide short-lived stateless
-        compute nodes for explicitly activated coding jobs. These nodes are shut down
-        once the task is finished. Request contents, job
-        data and technically necessary connection data are processed.
-      </p>
-      <p>
-        To generate AI responses, these services transmit the contents of the respective
-        request to the connected inference provider of the model you selected; where you use
-        your own API keys (BYOK), section 7 applies. The legal basis for all of this is
-        Art. 6(1)(b) GDPR (providing the feature you requested). Some of this processing
-        takes place in the USA.
-      </p>
-      <p>
-        <strong>Voice mode (speech recognition):</strong> When you speak in voice mode,
-        your speech is recognised by your browser (Web Speech API; depending on the
-        browser vendor, processing may take place on its servers, e.g. Google). In
-        addition, a short audio recording of your utterance may be sent via our voice
-        bridge to Groq, Inc. (USA) and converted to text there — solely to recognise
-        your question, without any storage by us beyond answering it. The legal basis
-        is Art. 6(1)(b) GDPR. More information:
+        By default, our own models (smejj 1) answer on our own hardware. Only if you choose
+        <strong>“Auto”</strong> in the model menu can your request, including history and attached
+        images, go to one of these providers: <strong>Groq, Inc.</strong> (USA) and
+        <strong>Zhipu AI</strong> (Beijing Zhipu Huazhang Technology Co., Ltd., China). Without
+        “Auto”, no request goes to these providers. Legal basis: Art. 6(1)(b) GDPR. There is no
+        adequacy decision for China; the transfer only happens at your explicit choice to fulfil
+        your request (Art. 49(1)(b) GDPR). If you do not want your data to go to third countries,
+        choose a smejj model instead of “Auto”.
         <a href="https://groq.com/privacy-policy" rel="noopener">Groq privacy policy</a>.
       </p>
-
-      <h2>10. Payment processing (Stripe)</h2>
+      <h3>9.3 Web search and data sources</h3>
       <p>
-        For paid subscriptions, we use <strong>Stripe Payments Europe, Ltd.</strong>,
-        1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Ireland (for users in
-        the European Economic Area), where applicable involving Stripe, Inc. (USA).
-        Checkout is hosted entirely by Stripe.
+        For current questions our server searches the internet. It only sends the search term –
+        without your identifier and without your IP address – to search services and open data
+        sources: LangSearch, Wikipedia and Wikidata (Wikimedia Foundation, USA), DuckDuckGo and
+        Bing as a fallback, OpenStreetMap Nominatim (places), wttr.in and Open-Meteo (weather),
+        CoinGecko, Coinbase, Frankfurter and gold-api (prices), World Bank, OpenAlex, PubMed, Stack
+        Exchange and arXiv (specialist data) and our own search spipp.com. Our server fetches the
+        pages it finds directly; those pages only see our server. Some of these services are based
+        outside the EU, mainly in the USA. Please do not enter details about yourself or other
+        people in search questions. Legal basis: Art. 6(1)(b) GDPR. If you use the built-in
+        browser, our server fetches the pages you request directly in the same way.
+      </p>
+      <h3>9.4 Voice</h3>
+      <p>
+        For dictation, the app uses your browser's or device's speech recognition where available
+        (Web Speech API; in the iOS app Apple's speech recognition). The respective maker then
+        processes your voice input (e.g. Google in Chrome, Apple in Safari and iOS). Where it is not
+        available, and in voice mode, speech recognition runs on our own hardware. Read-aloud uses our own freely
+        licensed voices on our hardware or your device's voice. We do not store audio beyond
+        answering. Legal basis: Art. 6(1)(b) GDPR.
+      </p>
+      <h3>9.5 Images and videos</h3>
+      <p>
+        Images and short photo videos are created by our own models on our hardware; we store the
+        result in IDrive e2 (section 8). Questions about an uploaded image are answered by our own
+        model; with “Auto”, an image may go to Groq (section 9.2). Our image model does not store or
+        log the image for answering; if it remains part of your chat history, section 6a applies.
+        Legal basis: Art. 6(1)(b) GDPR.
+      </p>
+
+      <h2>10. Payment processing (Stripe and Apple)</h2>
+      <p>
+        For paid subscriptions on the web we use the payment service provider
+        <strong>Stripe Payments Europe, Ltd.</strong>, 1 Grand Canal Street Lower, Grand Canal Dock,
+        Dublin, Ireland (for users in the European Economic Area), where applicable involving
+        Stripe, Inc. (USA). Checkout is hosted entirely by Stripe.
       </p>
       <p>
-        When you subscribe, Stripe processes the payment and billing information you
-        enter there (for example, name, email address, payment card or other payment
-        method, and billing address), as well as subscription and payment status.
-        <strong>Card details are processed exclusively by Stripe and never reach
-        smejj servers.</strong> To associate a payment with your account, we transmit
-        a pseudonymous reference (client_reference_id); Stripe returns payment and
+        When you take out a subscription, Stripe processes the payment and billing data you enter
+        there (e.g. name, e-mail address, card details or payment method, billing address) as well
+        as the subscription and payment status. <strong>Card details are processed exclusively by
+        Stripe and never reach smejj servers.</strong> To assign your payment to your account we
+        send a pseudonymous reference (client_reference_id); Stripe returns the payment and
         subscription status to us.
       </p>
       <p>
-        The legal basis is Art. 6(1)(b) GDPR (performing the subscription contract)
-        and, for tax and commercial record obligations, Art. 6(1)(c) GDPR. Any
-        transfer to the USA relies on the European Commission's Standard Contractual
-        Clauses (Art. 46(2)(c) GDPR) or, where certified, the EU-US Data Privacy
-        Framework (Art. 45 GDPR). Details are available in the
+        In the iOS app, subscriptions are purchased and billed via Apple (in-app purchase). Apple
+        processes your payment data; we only receive a signed confirmation of the purchase from
+        Apple and store the subscription status without your e-mail address.
+      </p>
+      <p>
+        Legal basis: Art. 6(1)(b) GDPR (performance of the subscription contract) and, for tax and
+        commercial obligations, Art. 6(1)(c) GDPR. Any transfer to the USA is based on the European
+        Commission's standard contractual clauses (Art. 46(2)(c) GDPR) or — where certified — on the
+        EU-US Data Privacy Framework (Art. 45 GDPR). Details in the
         <a href="https://stripe.com/privacy" rel="noopener">Stripe privacy policy</a>.
       </p>
 
@@ -266,9 +313,10 @@
 
       <h2>12. Retention period</h2>
       <p>
-        Personal data is stored only for as long as it is needed for the purposes described
-        above. Session data expires automatically. Account-related data is removed when the
-        account is deleted, unless statutory retention obligations apply.
+        Personal data is stored only for as long as it is needed for the purposes described above.
+        Sessions expire after 7 or at most 180 days (section 5). Chat history, media and project
+        files in your account remain until you delete them or delete your account. Account-related
+        data is removed when the account is deleted, unless statutory retention obligations apply.
       </p>
 
       <h2>13. Your rights</h2>

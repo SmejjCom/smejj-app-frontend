@@ -3,11 +3,13 @@
 // existiert nicht, und gesperrt ist in keinem Plan etwas).
 (function () {
   var SAETZE = {
-    alles: "Chat, Websuche, Dateien und Sprache sind in jedem Plan unbegrenzt.",
-    bilder: "Bilder gehen in jedem Plan — ein Bild dauert rund 12 Sekunden. Für viele Bilder im Monat passt smejj Plus.",
-    video: "Kurze Videos mit Erzählstimme gibt es in jedem Plan. Für regelmäßige Videos passt smejj Plus oder Pro."
+    // v1160 (Freigabe T): keine Kontingent-Versprechen mehr – alle Plaene haben dieselben Grenzen, also empfiehlt
+    // kein Schwerpunkt einen teureren Plan (vorher Plus fuer Bilder, Pro fuer Videos ohne echten Unterschied).
+    alles: "In der Aufbauphase haben alle Pläne dieselben Funktionen und dieselben Grenzen.",
+    bilder: "Bilder gehen in jedem Plan mit kostenlosem Konto – bis 10 auf einmal, danach 20 pro Stunde.",
+    video: "Kurze Foto-Videos gibt es in jedem Plan – eins nach dem anderen, je nach Auslastung."
   };
-  var FOKUS_PLAN = { alles: 1, bilder: 1, video: 2 }; // Index in .plaene
+  var FOKUS_PLAN = { alles: 0, bilder: 0, video: 0 }; // Index in .plaene
   // Mockup 1: das Probier-Feld. Die Frage geht NIE in die Adresszeile —
   // sie wandert per sessionStorage mit, die App legt sie nach der Anmeldung
   // ins Schreibfeld (app.js liest smejj.probierFrage.v1).

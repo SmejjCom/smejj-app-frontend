@@ -1,7 +1,7 @@
 // smejj.com — UI-Uebersetzung हिन्दी (Quellsprache Deutsch als Schluessel).
 // Abschnitts-Kommentare am 22.09.2026 entfernt (800-Zeilen-Regel) — die Herkunft jedes Schluessels steht im Git-Verlauf.
 // 23.09.2026: der Block vor "...zusatz" wanderte an den Anfang von hi-2.js (Datei stand bei 788 Zeilen); Rangfolge unveraendert.
-import zusatz from "./hi-2.js?v=2026120301";
+import zusatz from "./hi-2.js?v=2026120302";
 
 export default {
   // Video abgelaufen (IDrive e2, 24.09.2026)
@@ -535,5 +535,5 @@ export default {
   "Szenen entstehen": "दृश्य बन रहे हैं",
   "Bewegung": "गति",
   "Video wird fertig": "वीडियो पूरा हो रहा है",
-  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "डाउनलोड शुरू हो गया – फ़ाइल कुछ ही पलों में “डाउनलोड” में दिखेगी।",
+  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "डाउनलोड शुरू हो गया – फ़ाइल कुछ ही पलों में “डाउनलोड” में दिखेगी।"
 };

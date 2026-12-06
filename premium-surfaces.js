@@ -1,10 +1,10 @@
-import { CLIENT_ROUTES, STORAGE_KEYS } from "./config.js?v=2026120301";
-import { t } from "./i18n/ui.js?v=2026120301";
-import { applyServerAiStatus } from "/assets/storage/index.js?v=2026120301";
-import { initAutonomousCodingSurface } from "./autonomous-coding.js?v=2026120301";
-import { initSettingsSurface } from "./settings-surface.js?v=2026120301";
-import { initAccountPrivacySurface } from "./account-privacy.js?v=2026120301";
-import { afterFirstPaint } from "./deferred-start.js?v=2026120301";
+import { CLIENT_ROUTES, STORAGE_KEYS } from "./config.js?v=2026120302";
+import { t } from "./i18n/ui.js?v=2026120302";
+import { applyServerAiStatus } from "/assets/storage/index.js?v=2026120302";
+import { initAutonomousCodingSurface } from "./autonomous-coding.js?v=2026120302";
+import { initSettingsSurface } from "./settings-surface.js?v=2026120302";
+import { initAccountPrivacySurface } from "./account-privacy.js?v=2026120302";
+import { afterFirstPaint } from "./deferred-start.js?v=2026120302";
 
 export function enhancePremiumSurfaces() {
   loadPremiumStyles();

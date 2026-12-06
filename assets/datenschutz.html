@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://smejj-control.zeabur.app https://smejj-chat-bridge.zeabur.app https://api.openai.com https://api.moonshot.ai https://api.mistral.ai http://localhost:* http://127.0.0.1:*">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://api.openai.com https://api.moonshot.ai https://api.mistral.ai http://localhost:* http://127.0.0.1:*">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#101113">
     <meta name="description" content="Datenschutzerklärung von smejj.com – Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.">
@@ -26,7 +26,7 @@
         <img src="/icons/smejj_icon.svg" alt="smejj.com" width="2000" height="1532">
       </a>
       <h1>Datenschutzerklärung</h1>
-      <p>Stand: 8. November 2026</p>
+      <p>Stand: 3. Dezember 2026</p>
 
       <h2>1. Verantwortlicher</h2>
       <div class="card">
@@ -43,9 +43,12 @@
       <p>
         smejj.com ist bewusst datensparsam aufgebaut. Es werden keine Analyse- oder
         Tracking-Dienste eingesetzt, keine Werbung angezeigt und keine Daten zu
-        Marketingzwecken verarbeitet. Projektdaten, Einstellungen und Arbeitsdaten werden
-        soweit möglich lokal in Ihrem Browser gespeichert (IndexedDB/OPFS) und verlassen
-        Ihr Gerät nicht, solange Sie keine Sync-Funktion aktivieren.
+        Marketingzwecken verarbeitet. Einstellungen, Entwürfe und lokale Projektdaten werden
+        soweit möglich in Ihrem Browser gespeichert (siehe Abschnitt 6). Für Antworten,
+        Suche, Sprache, Bilder und Videos verarbeiten unsere eigenen Dienste Ihre Anfragen
+        überwiegend auf eigener Technik mit eigenen Modellen (Abschnitt 9). Fremde KI-Anbieter
+        erhalten Ihre Anfrage nur, wenn Sie im Modell-Menü ausdrücklich „Auto“ wählen
+        (Abschnitt 9.2).
       </p>
 
       <h2>3. Hosting (GitHub Pages)</h2>
@@ -60,26 +63,47 @@
         <a href="https://docs.github.com/de/site-policy/privacy-policies/github-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.
       </p>
 
-      <h2>4. Login mit Google (Google Sign-In)</h2>
+      <h2>4. Anmeldung</h2>
       <p>
-        Für den Login wird der Dienst Google Sign-In der Google Ireland Limited, Gordon
-        House, Barrow Street, Dublin 4, Irland genutzt. Beim Login erhält smejj.com von
-        Google ein signiertes ID-Token mit Ihrer E-Mail-Adresse und Ihrem Namen. Diese Daten
-        werden ausschließlich zur Authentifizierung verwendet. Rechtsgrundlage ist Art. 6
-        Abs. 1 lit. b DSGVO (Bereitstellung des Nutzerkontos). Weitere Informationen:
-        <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>.
+        Für ein Konto können Sie sich auf mehreren Wegen anmelden. Wir erhalten dabei Ihre
+        E-Mail-Adresse und, soweit Sie ihn freigeben, Ihren Namen; diese Daten verwenden wir
+        ausschließlich für Ihr Konto. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO
+        (Bereitstellung des Nutzerkontos).
+      </p>
+      <ul>
+        <li><strong>Google:</strong> Google Sign-In der Google Ireland Limited, Gordon House,
+          Barrow Street, Dublin 4, Irland. Google übermittelt ein signiertes Anmelde-Token mit
+          E-Mail-Adresse und Name. <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>.</li>
+        <li><strong>Apple:</strong> „Mit Apple anmelden“ (Apple Inc., USA, bzw. Apple
+          Distribution International Ltd., Irland). Apple übermittelt eine Kennung und die
+          E-Mail-Adresse, auf Wunsch eine von Apple weitergeleitete Adresse.
+          <a href="https://www.apple.com/legal/privacy/" rel="noopener">Datenschutzerklärung von Apple</a>.</li>
+        <li><strong>GitHub:</strong> Anmeldung über GitHub (GitHub, Inc., USA). GitHub übermittelt
+          Ihre E-Mail-Adresse und Profilangaben.
+          <a href="https://docs.github.com/de/site-policy/privacy-policies/github-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</li>
+        <li><strong>E-Mail:</strong> Anmeldung mit E-Mail-Adresse und Passwort oder mit einem
+          Anmeldelink. Bestätigungs- und Anmelde-E-Mails versenden wir über
+          Google Gmail (Google LLC, USA).</li>
+        <li><strong>Passkey:</strong> Anmeldung mit einem Passkey Ihres Geräts. Der geheime
+          Schlüssel bleibt auf Ihrem Gerät; wir speichern nur den öffentlichen Schlüssel.</li>
+      </ul>
+      <p>
+        Eine etwaige Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework
+        (Art. 45 DSGVO), soweit der Anbieter zertifiziert ist, sonst auf
+        Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).
       </p>
 
       <h2>5. Cookies und Sitzungsdaten</h2>
       <p>
-        smejj.com setzt keine Cookies. Nach erfolgreichem Login wird ein
-        Zugangs-Token im lokalen Speicher Ihres Browsers (localStorage) abgelegt
-        und sichert Ihre Sitzung; es wird ausschließlich für Anfragen an unsere
-        eigenen Dienste verwendet und beim Abmelden entfernt. Es findet kein
-        Tracking statt. Diese lokale Speicherung ist für den angemeldeten
-        Betrieb technisch erforderlich; eine Einwilligung ist dafür nicht
-        nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Aus diesem Grund wird kein
-        Cookie-Banner angezeigt.
+        Nach der Anmeldung setzt unser Dienst api.smejj.com ein technisch notwendiges
+        Sitzungs-Cookie (<code>smejj_session</code>; nur über verschlüsselte Verbindungen, für
+        Skripte nicht lesbar). Es gilt 7 Tage, bei dauerhafter Anmeldung oder Anmeldung mit
+        Google bis zu 180 Tage, und wird beim Abmelden gelöscht. Zusätzlich legt die App ein
+        Zugangs-Token und Ihre Einstellungen im lokalen Speicher Ihres Browsers (localStorage)
+        ab. Beides dient nur dem angemeldeten Betrieb und Anfragen an unsere eigenen Dienste;
+        es findet kein Tracking statt. Diese Speicherung ist technisch erforderlich; eine
+        Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Aus diesem Grund wird
+        kein Cookie-Banner angezeigt.
       </p>
 
       <h2>6. Lokale Speicherung im Browser</h2>
@@ -119,56 +143,81 @@
 
       <h2>8. Cloud-Speicher (IDrive e2)</h2>
       <p>
-        Sofern Sync- oder Speicherfunktionen aktiviert sind, werden Projektdaten in einem
-        S3-kompatiblen Objektspeicher (IDrive e2) gespeichert. Der Zugriff erfolgt
-        ausschließlich über kurzlebige signierte URLs. Rechtsgrundlage ist Art. 6 Abs. 1
-        lit. b DSGVO. Weitere Informationen:
+        Für den Chat-Verlauf im Konto (Abschnitt 6a), von Ihnen erstellte Bilder und Videos,
+        Projektdateien, den Abo-Status und Sicherungen nutzen wir den S3-kompatiblen
+        Objektspeicher IDrive e2 der IDrive Inc., USA (Speicherregion USA). Die Daten liegen
+        getrennt je Konto. Bilder und Videos lädt Ihr Browser über kurzlebige signierte
+        Adressen direkt aus IDrive e2; dabei sieht IDrive Ihre IP-Adresse. Medien, die von
+        keinem Chat und keinem Papierkorb mehr genutzt werden, löschen wir automatisch.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Übermittlung in die USA stützt
+        sich auf Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).
         <a href="https://www.idrive.com/privacy" rel="noopener">Datenschutzhinweise von IDrive</a>.
       </p>
 
-      <h2>9. Server-Infrastruktur (Zeabur und Salad)</h2>
+      <h2>9. Unsere Server, KI-Modelle und Datenquellen</h2>
+      <h3>9.1 Server</h3>
       <p>
-        Wenn Sie angemeldete Funktionen nutzen (Chat, Sprachmodus, Coding-Aufträge,
-        Kontoverwaltung), verarbeiten unsere eigenen Dienste Ihre Anfragen auf
-        gemieteter Infrastruktur:
+        Anfragen an api.smejj.com (Chat, Suche, Sprache, Bilder, Videos, Konto) nimmt ein
+        gemieteter Server der SSD Nodes (Standort Los Angeles, USA) entgegen.
+        Er verarbeitet sie teilweise selbst (z. B. integrierter Browser, Ausweichbetrieb) und
+        leitet sie im Übrigen über eine verschlüsselte Verbindung an einen eigenen Rechner des
+        Betreibers in Deutschland weiter, auf dem unsere Modelle laufen. Verarbeitet werden
+        Ihre Anfrage, der dazu nötige Verlauf und technisch notwendige Verbindungsdaten
+        (z. B. IP-Adresse für Missbrauchsschutz und Bremsen gegen Überlastung).
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, für den Missbrauchsschutz Art. 6
+        Abs. 1 lit. f DSGVO. Die Domain smejj.com wird bei Spaceship (USA) verwaltet; dort
+        werden nur Namensauflösungen beantwortet, keine Inhalte.
       </p>
+      <h3>9.2 KI-Antworten</h3>
       <p>
-        <strong>Zeabur</strong> (Zeabur Pte. Ltd.) betreibt den Steuerungsserver
-        (Anmeldung, Kontodaten-Abruf, Auftragsverwaltung) sowie die Chat- und
-        Sprach-Brücke von smejj.com auf einem fest gemieteten Server
-        (Tencent-Cloud-Infrastruktur, Standort USA). Verarbeitet werden die
-        Inhalte Ihrer Chat- und Sprachanfragen sowie technisch notwendige
-        Verbindungsdaten.
-      </p>
-      <p>
-        <strong>Salad Technologies, Inc.</strong> (USA) kann bei ausdrücklich
-        aktivierten Coding-Aufträgen kurzlebige, zustandslose Rechenknoten
-        bereitstellen, die nach der Aufgabe beendet werden. Verarbeitet werden Anfrageinhalte,
-        Auftragsdaten und technisch notwendige Verbindungsdaten.
-      </p>
-      <p>
-        Zur Erzeugung von KI-Antworten übermitteln diese Dienste die Inhalte
-        der jeweiligen Anfrage an den angebundenen Inferenz-Anbieter des
-        gewählten Modells; bei eigenen API-Schlüsseln (BYOK) gilt Abschnitt 7.
-        Rechtsgrundlage für all das ist Art. 6 Abs. 1 lit. b DSGVO
-        (Bereitstellung der von Ihnen angeforderten Funktion). Die Verarbeitung
-        findet teilweise in den USA statt.
-      </p>
-      <p>
-        <strong>Sprachmodus (Spracherkennung):</strong> Wenn Sie im Sprachmodus
-        sprechen, wird Ihre Spracheingabe durch Ihren Browser erkannt (Web Speech
-        API; je nach Browser-Hersteller kann die Verarbeitung auf dessen Servern
-        stattfinden, z.&nbsp;B. Google). Zusätzlich kann eine kurze Audio-Aufnahme
-        Ihrer Äußerung über unsere Sprach-Brücke an Groq, Inc. (USA) übermittelt
-        und dort in Text umgewandelt werden — ausschließlich zur Erkennung Ihrer
-        Frage, ohne Speicherung durch uns über die Beantwortung hinaus.
-        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Weitere Informationen:
+        Standardmäßig antworten unsere eigenen Modelle (smejj 1) auf unserer eigenen Technik.
+        Nur wenn Sie im Modell-Menü <strong>„Auto“</strong> wählen, kann Ihre Anfrage samt
+        Verlauf und angehängten Bildern an einen der folgenden Anbieter gehen:
+        <strong>Groq, Inc.</strong> (USA) und <strong>Zhipu AI</strong> (Beijing Zhipu Huazhang
+        Technology Co., Ltd., China). Ohne „Auto“ geht keine Anfrage an diese Anbieter.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Für China besteht kein
+        Angemessenheitsbeschluss; die Übermittlung erfolgt nur auf Ihre ausdrückliche Wahl hin
+        zur Erfüllung Ihrer Anfrage (Art. 49 Abs. 1 lit. b DSGVO). Wenn Sie Ihre Daten nicht in
+        Drittländer geben möchten, wählen Sie ein smejj-Modell statt „Auto“.
         <a href="https://groq.com/privacy-policy" rel="noopener">Datenschutzerklärung von Groq</a>.
       </p>
-
-      <h2>10. Zahlungsabwicklung (Stripe)</h2>
+      <h3>9.3 Websuche und Datenquellen</h3>
       <p>
-        Für kostenpflichtige Abonnements nutzen wir den Zahlungsdienstleister
+        Für aktuelle Fragen sucht unser Server im Internet. Dabei übermittelt er nur den
+        Suchbegriff – ohne Ihre Kennung und ohne Ihre IP-Adresse – an Suchdienste und offene
+        Datenquellen: LangSearch, Wikipedia und Wikidata (Wikimedia Foundation, USA),
+        DuckDuckGo und Bing als Rückfall, OpenStreetMap-Nominatim (Orte), wttr.in und
+        Open-Meteo (Wetter), CoinGecko, Coinbase, Frankfurter und gold-api (Kurse), Weltbank,
+        OpenAlex, PubMed, Stack Exchange und arXiv (Fachdaten) sowie unsere eigene Suche
+        spipp.com. Gefundene Seiten ruft unser Server direkt ab; die Seiten sehen nur unseren
+        Server. Einige dieser Dienste sitzen außerhalb der EU, vor allem in den USA. Bitte geben
+        Sie in Suchfragen keine Angaben zu sich oder anderen Personen ein. Rechtsgrundlage ist
+        Art. 6 Abs. 1 lit. b DSGVO. Nutzen Sie den integrierten Browser, ruft unser Server die
+        von Ihnen gewünschten Seiten ebenso direkt ab.
+      </p>
+      <h3>9.4 Sprache</h3>
+      <p>
+        Beim Diktieren nutzt die App, wo vorhanden, die Spracherkennung Ihres Browsers bzw.
+        Geräts (Web Speech API; in der iOS-App die Spracherkennung von Apple). Dann verarbeitet
+        der jeweilige Hersteller Ihre Spracheingabe (z. B. Google bei Chrome, Apple bei Safari
+        und iOS). Fehlt sie, und im Sprachmodus, läuft die Spracherkennung auf unserer eigenen
+        Technik. Vorgelesen wird mit eigenen, frei lizenzierten Stimmen auf
+        unserer Technik oder mit der Stimme Ihres Geräts. Audio speichern wir nicht über die
+        Beantwortung hinaus. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
+      </p>
+      <h3>9.5 Bilder und Videos</h3>
+      <p>
+        Bilder und kurze Foto-Videos erstellen eigene Modelle auf unserer Technik; das
+        Ergebnis speichern wir in IDrive e2 (Abschnitt 8). Hochgeladene Bilder für Fragen zum
+        Bild beantwortet unser eigenes Modell; bei „Auto“ kann ein Bild an Groq gehen
+        (Abschnitt 9.2). Für die Beantwortung speichert und protokolliert unser Bildmodell
+        das Bild nicht; bleibt es Teil Ihres Chat-Verlaufs, gilt Abschnitt 6a.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
+      </p>
+
+      <h2>10. Zahlungsabwicklung (Stripe und Apple)</h2>
+      <p>
+        Für kostenpflichtige Abonnements im Web nutzen wir den Zahlungsdienstleister
         <strong>Stripe Payments Europe, Ltd.</strong>, 1 Grand Canal Street Lower,
         Grand Canal Dock, Dublin, Irland (für Nutzer im Europäischen
         Wirtschaftsraum), gegebenenfalls unter Einbindung der Stripe, Inc. (USA).
@@ -183,6 +232,11 @@
         Zur Zuordnung Ihrer Zahlung zu Ihrem Konto übermitteln wir eine
         pseudonyme Referenz (client_reference_id); von Stripe erhalten wir den
         Zahlungs- und Abonnementstatus zurück.
+      </p>
+      <p>
+        In der iOS-App werden Abos über Apple (In-App-Kauf) abgeschlossen und abgerechnet.
+        Apple verarbeitet dabei Ihre Zahlungsdaten; wir erhalten von Apple nur eine signierte
+        Bestätigung des Kaufs und speichern den Abo-Status ohne Ihre E-Mail-Adresse.
       </p>
       <p>
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Erfüllung des
@@ -288,9 +342,10 @@
       <h2>12. Speicherdauer</h2>
       <p>
         Personenbezogene Daten werden nur so lange gespeichert, wie es für die genannten
-        Zwecke erforderlich ist. Session-Daten laufen automatisch ab. Kontobezogene Daten
-        werden bei Löschung des Kontos entfernt, soweit keine gesetzlichen
-        Aufbewahrungspflichten bestehen.
+        Zwecke erforderlich ist. Sitzungen laufen nach 7 bzw. höchstens 180 Tagen ab
+        (Abschnitt 5). Chat-Verlauf, Medien und Projektdateien im Konto bleiben, bis Sie sie
+        löschen oder Ihr Konto löschen. Kontobezogene Daten werden bei Löschung des Kontos
+        entfernt, soweit keine gesetzlichen Aufbewahrungspflichten bestehen.
       </p>
 
       <h2>13. Ihre Rechte</h2>

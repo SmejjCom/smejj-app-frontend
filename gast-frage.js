@@ -63,7 +63,7 @@
     try {
       // Derselbe sichere Renderer wie im angemeldeten Chat. Erst nach Ende
       // des Streams auszeichnen: weitere Textstuecke wuerden Links loeschen.
-      var renderer = await import("./chat-markdown.js?v=2026120301");
+      var renderer = await import("./chat-markdown.js?v=2026120302");
       renderer.renderChatMarkdown(text);
     } catch (fehler) { /* bei Ladefehlern bleibt die vollstaendige Textantwort */ }
   }
@@ -76,14 +76,42 @@
       + "border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04);line-height:1.5}"
       + ".gast-frage-zeile{opacity:.6;font-size:14px;margin:0 0 8px}"
       + ".gast-text{white-space:pre-wrap;margin:0}"
-      + ".gast-fuss{margin:12px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.85}";
+      + ".gast-fuss{margin:12px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;opacity:.85}"
+      + ".gast-verlauf .gast-antwort{opacity:.85}";
     document.head.appendChild(s);
   }
 
+  // v1160 (Inhaber-Freigabe G, 03.12.2026): sichtbarer Verlauf DIESES Besuchs. Eine fertig beantwortete Karte wird
+  // nicht mehr geloescht, sondern wandert (ohne Kennungen, ohne Fusszeile, ohne Live-Region) in #gastVerlauf direkt
+  // unter dem Feld; die neue Karte folgt darunter. Nur im Arbeitsspeicher der Seite – nichts wird gespeichert.
+  var VERLAUF_KARTEN_MAX = 10;
+  function inVerlauf(form, alt) {
+    var liste = document.getElementById("gastVerlauf");
+    if (!liste) {
+      liste = document.createElement("div");
+      liste.id = "gastVerlauf";
+      liste.className = "gast-verlauf";
+      liste.setAttribute("role", "region");
+      liste.setAttribute("aria-label", T("Verlauf dieses Besuchs"));
+      form.parentNode.insertBefore(liste, form.nextSibling);
+    }
+    ["gastFuss", "gastHinweis"].forEach(function (id) { var el = alt.querySelector("#" + id); if (el) el.remove(); });
+    alt.removeAttribute("id");
+    alt.removeAttribute("aria-live");
+    alt.removeAttribute("data-fertig");
+    Array.prototype.forEach.call(alt.querySelectorAll("[id]"), function (el) { el.removeAttribute("id"); });
+    Array.prototype.forEach.call(alt.querySelectorAll("[role=alert]"), function (el) { el.removeAttribute("role"); });
+    liste.appendChild(alt);
+    while (liste.children.length > VERLAUF_KARTEN_MAX) liste.removeChild(liste.firstChild);
+    return liste;
+  }
   function kasten(form, frage) {
     stil();
     var alt = document.getElementById("gastAntwort");
-    if (alt) alt.remove();
+    var liste = null;
+    if (alt && alt.getAttribute("data-fertig") === "1") liste = inVerlauf(form, alt);
+    else if (alt) alt.remove();
+    if (!liste) liste = document.getElementById("gastVerlauf");
     var box = document.createElement("div");
     box.className = "gast-antwort";
     box.id = "gastAntwort";
@@ -97,7 +125,8 @@
     text.textContent = T("Einen Moment …");
     box.appendChild(kopf);
     box.appendChild(text);
-    form.parentNode.insertBefore(box, form.nextSibling);
+    var nach = liste || form;
+    nach.parentNode.insertBefore(box, nach.nextSibling);
     return text;
   }
 
@@ -173,10 +202,24 @@
     en: "Note: smejj 1.1 is training right now (nightly window). This answer came from smejj 1.0.",
     tr: "Not: smejj 1.1 şu anda eğitiliyor (gece eğitim penceresi). Bu yanıt smejj 1.0'dan geldi."
   };
+  // v1160 (Freigabe G): das antwortende Modell zeigen – NUR wenn der Strom selbst es nennt. Jedes Stueck des Hausmodells
+  // traegt "model" (live gemessen 03.12.2026: "smejj-11-basis"); unbekannte oder fehlende Kennungen (Cache, Datenblock,
+  // anderer Weg) zeigen nichts – geraten wird nie. Der Antwortkopf x-smejj-model-id ist per CORS nicht lesbar.
+  var MODELL_NAMEN = { "smejj-11-basis": "smejj 1.1", "smejj-1-basis": "smejj 1.0" };
+  var MODELL_TEXT = { de: "Antwort von ", en: "Answer from ", tr: "Yanıtlayan: " };
+  function modellZeile(text) {
+    var name = MODELL_NAMEN[letztesModell];
+    if (!name || !text || !text.parentNode || text.parentNode.querySelector(".gast-modell, .gast-nacht")) return;
+    var p = document.createElement("p");
+    p.className = "gast-fuss gast-modell";
+    var sprache = String(document.documentElement.lang || "de").slice(0, 2).toLowerCase();
+    p.textContent = (MODELL_TEXT[sprache] || MODELL_TEXT.en) + name;
+    text.parentNode.insertBefore(p, text.nextSibling);
+  }
   function nachtHinweis(text) {
     if (letztesModell !== "smejj-1-basis" || !text || !text.parentNode || document.getElementById("gastNachtHinweis")) return;
     var p = document.createElement("p");
-    p.className = "gast-fuss";
+    p.className = "gast-fuss gast-nacht";
     p.id = "gastNachtHinweis";
     p.setAttribute("role", "note");
     var sprache = String(document.documentElement.lang || "de").slice(0, 2).toLowerCase();
@@ -305,6 +348,7 @@
       // Derselbe Uebergabeschluessel wie willkommen-fokus.js / app.js.
       try { sessionStorage.setItem("smejj.probierFrage.v1", frage); } catch (fehler) { /* Text bleibt in der Karte sichtbar */ }
       text.textContent = T("Zum Erstellen eines Bildes melde dich bitte kostenlos an. Deine Bildbeschreibung bleibt erhalten und wird nach der Anmeldung ins Schreibfeld übernommen.");
+      text.parentNode.setAttribute("data-fertig", "1"); // bleibt im sichtbaren Verlauf (nicht im an den Server geschickten)
       fuss(text.parentNode);
       antwortInBlick(text);
       return true;
@@ -350,13 +394,16 @@
           antwort += teil;
           text.textContent = antwort;
           if (erstesStueck) antwortInBlick(text);
+          // v1160 (G): jede Karte mit sichtbarem Antworttext – fertig oder abgerissen – bleibt im sichtbaren Verlauf.
+          // An den Server (verlaufMerken) gehen weiter nur Antworten mit [DONE].
+          if (erstesStueck && text.parentNode) text.parentNode.setAttribute("data-fertig", "1");
         }, function () { regulaerZuEnde = true; });
       }
       clearTimeout(uhr); clearTimeout(stille); clearTimeout(hinweis); document.removeEventListener("visibilitychange", wache);
       if (!antwort.trim()) { var leer = new Error("leere Antwort"); leer.leer = true; throw leer; }
       if (regulaerZuEnde) verlaufMerken(frage, antwort); // nur mit [DONE]: Abriss mitten im Strom zaehlt nicht
       await formatiereAntwort(text);
-      try { nachtHinweis(text); } catch (fehler) { /* Hinweis ist Zugabe */ }
+      try { nachtHinweis(text); modellZeile(text); } catch (fehler) { /* Hinweis ist Zugabe */ }
       var karte = document.getElementById("gastAntwort");
       var alterHinweis = document.getElementById("gastHinweis");
       if (alterHinweis) alterHinweis.remove();

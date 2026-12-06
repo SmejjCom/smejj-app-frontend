@@ -11,12 +11,12 @@
 // überall, Mach überall rein.“). Ohne Brücke (alte App, Safari auf iOS) fail-closed nichts.
 // Nur angemeldet und nur im Plan „Frei“.
 // Eigenes Modul, nachgeladen aus profile-dock.js — die Startseite wird nicht schwerer.
-import { t } from "./i18n/ui.js?v=2026120301";
+import { t } from "./i18n/ui.js?v=2026120302";
 // Mitgeladen (12.11.2026): Glas für Seiten-/Profilmenü und Selbstheilung veralteter Zwischenspeicher.
-import "./glas-menue.js?v=2026120301";
-import "./aktuell-halten.js?v=2026120301";
-import "./bild-erstellen.js?v=2026120301";
-import { appleBruecke } from "./apple-kauf.js?v=2026120301";
+import "./glas-menue.js?v=2026120302";
+import "./aktuell-halten.js?v=2026120302";
+import "./bild-erstellen.js?v=2026120302";
+import { appleBruecke } from "./apple-kauf.js?v=2026120302";
 
 export const DOCK_ID = "upgradeDock";
 export const MENUE_ID = "upgradeMenue";
@@ -85,8 +85,11 @@ function baueDockKnopf(doc, win) {
   knopf.type = "button";
   knopf.id = DOCK_ID;
   knopf.hidden = true;
-  knopf.textContent = `⬆ ${t("Auf Plus upgraden")}`;
-  knopf.setAttribute("aria-label", t("Upgrade"));
+  // v1160 (Freigabe MT, A1): Name = sichtbarer Text (WCAG 2.5.3) – kein abweichendes aria-label „Upgrade“ mehr; der Pfeil ist Schmuck.
+  const pfeil = doc.createElement("span");
+  pfeil.setAttribute("aria-hidden", "true");
+  pfeil.textContent = "⬆ ";
+  knopf.append(pfeil, doc.createTextNode(t("Auf Plus upgraden")));
   knopf.addEventListener("click", (e) => { e.stopPropagation(); zeigePlaene(win); });
   return knopf;
 }
@@ -106,8 +109,9 @@ function baueMenueEintrag(doc, win) {
   titel.textContent = t("Auf Plus upgraden");
   const vorteil = doc.createElement("small");
   // In der iOS-App ohne Web-Preis: dort gilt der Apple-Preis der Plan-Karte (Landeswährung).
-  vorteil.textContent = istIos() ? t("1 000 Nachrichten, 100 Bilder, 10 Foto-Videos")
-    : t("1 000 Nachrichten, 100 Bilder, 10 Foto-Videos · 9 €/Monat");
+  // v1160 (Freigabe MT): keine Monatskontingente – alle Plaene haben dieselben Grenzen.
+  vorteil.textContent = istIos() ? t("Gleiche Funktionen und Grenzen · unterstützt smejj")
+    : t("Gleiche Funktionen und Grenzen · unterstützt smejj · 9 €/Monat");
   text.append(titel, vorteil);
   eintrag.append(stern, text);
   // Über „Mein Plan“ gehen, wenn das Menü-Modul geladen ist: schließt das Menü sauber.
@@ -131,6 +135,10 @@ export function initUpgradeHinweis(doc = document, win = window) {
   if (eintrag) kopf.after(eintrag);
   const zeichne = () => {
     const plan = doc.getElementById("profileDockPlan");
+    // v1160 (Freigabe MT, A1): der Profil-Knopf zeigt Name UND Plan („Ben“ + „Frei“); profile-dock.js setzt „Profil: Name“ – ohne Plan,
+    // und die zwei Spannen stehen ohne Leerzeichen hintereinander, ein zusammengesetztes Label passt fuer Bildschirmleser nie genau.
+    // Darum: kein aria-label, der Name kommt aus dem sichtbaren Inhalt (WCAG 2.5.3 „Label im Namen“). Der Avatar ist aria-hidden.
+    if (dockKnopf.hasAttribute("aria-label")) dockKnopf.removeAttribute("aria-label");
     const zeigen = Boolean(plan) && plan.getAttribute("aria-busy") !== "true" && sollZeigen(plan.textContent);
     pille.hidden = !zeigen;
     dock.classList.toggle("mit-upgrade", zeigen);

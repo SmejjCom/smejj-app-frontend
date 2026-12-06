@@ -1,7 +1,7 @@
 // smejj.com — UI-Uebersetzung 中文 (Quellsprache Deutsch als Schluessel).
 // Abschnitts-Kommentare am 22.09.2026 entfernt (800-Zeilen-Regel) — die Herkunft jedes Schluessels steht im Git-Verlauf.
 // 23.09.2026: der Block vor "...zusatz" wanderte an den Anfang von zh-2.js (Datei stand bei 788 Zeilen); Rangfolge unveraendert.
-import zusatz from "./zh-2.js?v=2026120301";
+import zusatz from "./zh-2.js?v=2026120302";
 
 export default {
   // Video abgelaufen (IDrive e2, 24.09.2026)
@@ -535,5 +535,5 @@ export default {
   "Szenen entstehen": "正在生成场景",
   "Bewegung": "动作",
   "Video wird fertig": "视频即将完成",
-  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "已开始下载——文件稍后会出现在“下载”中。",
+  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "已开始下载——文件稍后会出现在“下载”中。"
 };

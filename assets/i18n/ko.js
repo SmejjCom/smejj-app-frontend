@@ -1,7 +1,7 @@
 // smejj.com — UI-Uebersetzung 한국어 (Quellsprache Deutsch als Schluessel).
 // Abschnitts-Kommentare am 22.09.2026 entfernt (800-Zeilen-Regel) — die Herkunft jedes Schluessels steht im Git-Verlauf.
 // 23.09.2026: der Block vor "...zusatz" wanderte an den Anfang von ko-2.js (Datei stand bei 788 Zeilen); Rangfolge unveraendert.
-import zusatz from "./ko-2.js?v=2026120301";
+import zusatz from "./ko-2.js?v=2026120302";
 
 export default {
   // Video abgelaufen (IDrive e2, 24.09.2026)
@@ -535,5 +535,5 @@ export default {
   "Szenen entstehen": "장면 만드는 중",
   "Bewegung": "움직임",
   "Video wird fertig": "동영상 마무리 중",
-  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "다운로드가 시작되었습니다. 파일이 곧 ‘다운로드’에 표시됩니다.",
+  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "다운로드가 시작되었습니다. 파일이 곧 ‘다운로드’에 표시됩니다."
 };

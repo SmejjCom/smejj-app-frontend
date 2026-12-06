@@ -1,7 +1,7 @@
 // smejj.com — UI-Uebersetzung Bahasa Indonesia (Quellsprache Deutsch als Schluessel).
 // Abschnitts-Kommentare am 22.09.2026 entfernt (800-Zeilen-Regel) — die Herkunft jedes Schluessels steht im Git-Verlauf.
 // 23.09.2026: der Block vor "...zusatz" wanderte an den Anfang von id-2.js (Datei stand bei 788 Zeilen); Rangfolge unveraendert.
-import zusatz from "./id-2.js?v=2026120301";
+import zusatz from "./id-2.js?v=2026120302";
 
 export default {
   // Video abgelaufen (IDrive e2, 24.09.2026)
@@ -535,5 +535,5 @@ export default {
   "Szenen entstehen": "Membuat adegan",
   "Bewegung": "Gerakan",
   "Video wird fertig": "Menyelesaikan video",
-  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "Unduhan dimulai – file akan segera muncul di “Unduhan”.",
+  "Download gestartet – die Datei erscheint gleich unter „Downloads“.": "Unduhan dimulai – file akan segera muncul di “Unduhan”."
 };

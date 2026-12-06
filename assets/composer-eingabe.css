@@ -20,8 +20,10 @@
 
 #composerUpdateHinweis { position:fixed; top:calc(env(safe-area-inset-top, 0px) + 64px); left:12px; right:12px; z-index:9998; padding:12px; background:var(--glas-2, #172325); color:var(--ink,#fff); border:1px solid currentColor; border-radius:12px; }
 /* Geraetebefund 17.11.2026 (Samsung A37): der Hinweis lag ueber Logo und "Neuer Chat" (top 12 px) – jetzt darunter.
-   Tastatur-Fokus des Eingabefelds (Pruefung 17.11., Befund 14): dezenter Rahmen am Glas, nur bei :focus-visible. */
-@media (hover:hover) and (pointer:fine) { #start .prompt-glass:has(#startMessage:focus-visible) { outline:2px solid rgba(2,253,253,.45); outline-offset:2px; } }
+   Tastatur-Fokus des Eingabefelds (Pruefung 17.11., Befund 14): dezenter Rahmen am Glas, nur bei :focus-visible.
+   v1160 (Freigabe B, A2): zusaetzlich Tablets (ab 601 px) mit Trackpad/Maus bzw. Tastatur-Huelle mit Zeiger (any-pointer/any-hover);
+   vorher nur, wenn der HAUPT-Zeiger fein war. Handys (bis 600 px, auch mit Stift) und reine Touch-Geraete bleiben wie bisher. */
+@media (hover:hover) and (pointer:fine), (min-width:601px) and (any-pointer:fine), (min-width:601px) and (any-hover:hover) { #start .prompt-glass:has(#startMessage:focus-visible) { outline:2px solid rgba(2,253,253,.45); outline-offset:2px; } }
 
 .dictation-wave[hidden] { display:none; }
 

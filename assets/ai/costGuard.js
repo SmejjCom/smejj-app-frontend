@@ -1,5 +1,5 @@
-import { AI_MODES, getProvider } from "./providers.js?v=2026120301";
-import { disabledMode } from "./disabledMode.js?v=2026120301";
+import { AI_MODES, getProvider } from "./providers.js?v=2026120302";
+import { disabledMode } from "./disabledMode.js?v=2026120302";
 
 const PAID_MARKERS = [
   "paid",
