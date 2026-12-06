@@ -6,10 +6,10 @@
 import {
   listChats, benenneProjektUm, setzeProjektAnweisung, setzeProjektFarbe,
   loescheProjekt, setzeChatProjekt, renameChat, deleteChat
-} from "/assets/chat-store.js?v=2026112501";
-import { oeffneFenster, farbWahl } from "./projekte-fenster.js?v=2026112501";
+} from "/assets/chat-store.js?v=2026120301";
+import { oeffneFenster, farbWahl } from "./projekte-fenster.js?v=2026120301";
 
-export const dateienModul = () => import("./projekt-dateien.js?v=2026112501");
+export const dateienModul = () => import("./projekt-dateien.js?v=2026120301");
 
 export function el(tag, eigenschaften = {}, ...kinder) {
   const knoten = document.createElement(tag);

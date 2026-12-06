@@ -1,6 +1,6 @@
-import { AI_MODES } from "./providers.js?v=2026112501";
-import { evaluateAiCost } from "./costGuard.js?v=2026112501";
-import { validateByokEndpoint } from "../shared/securityPolicy.js?v=2026112501";
+import { AI_MODES } from "./providers.js?v=2026120301";
+import { evaluateAiCost } from "./costGuard.js?v=2026120301";
+import { validateByokEndpoint } from "../shared/securityPolicy.js?v=2026120301";
 
 export function validateByokConfig({ apiKey, baseUrl, model } = {}) {
   const key = String(apiKey || "").trim();

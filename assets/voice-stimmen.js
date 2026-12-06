@@ -9,32 +9,30 @@
 // voices.json geprueft 30.10.2026; jede Stimme lokal synthetisiert, Geschlecht
 // per Grundfrequenz nachgemessen). Die Kennungen muessen zu
 // STIMMEN_BIBLIOTHEK in public/chat-bridge-piper-stimmen.js passen — die
-// Bruecke nimmt nur diese Kennungen an. Deutsch hat bei Piper nur drei
-// weibliche Stimmen; mehr wird hier nicht vorgetaeuscht.
+// Bruecke nimmt nur diese Kennungen an. Deutsch hat seit Web v1159 (Stufe 10, nur kommerziell freie
+// Datensaetze) zwei weibliche und eine maennliche Stimme; mehr wird hier nicht vorgetaeuscht.
 //
 // Reine Daten und Speicherzugriff: kein DOM, in Node testbar.
 
 export const STIMMEN = {
+  // Inhaber 03.12.2026 („Ja, ersetzen (Recommended)“): kerstin/karlsson (Finetunes der NC-Stimme Ryan) -> eva/thorsten.
   de: [
-    { id: "kerstin", name: "Kerstin", geschlecht: "w", art: "freundlich und natürlich", sprache: "Deutsch" },
     { id: "eva", name: "Eva", geschlecht: "w", art: "ruhig und angenehm", sprache: "Deutsch" },
     { id: "ramona", name: "Ramona", geschlecht: "w", art: "jung und hell", sprache: "Deutsch" },
-    { id: "thorsten", name: "Thorsten", geschlecht: "m", art: "warm und sympathisch", sprache: "Deutsch" },
-    { id: "karlsson", name: "Karlsson", geschlecht: "m", art: "tief und souverän", sprache: "Deutsch" },
-    { id: "pavoque", name: "Pavoque", geschlecht: "m", art: "professionell und ruhig", sprache: "Deutsch" }
+    { id: "thorsten", name: "Thorsten", geschlecht: "m", art: "warm und sympathisch", sprache: "Deutsch" }
   ],
+  // Web v1159 (Stufe 10, Bruecke 02.12.2026): Die Bruecke spricht amy mit Kristin, ryan mit John, alan mit Norman und
+  // pavoque mit Thorsten (Lizenzregel: nur kommerziell freie Datensaetze). Jede Stimme steht deshalb nur noch EINMAL im
+  // Menue; die alten Kennungen leben in ALTE_KENNUNGEN weiter. „Jenny (Dioco)“ = vom Datensatz verlangte Namensnennung.
   en: [
-    { id: "amy", name: "Amy", geschlecht: "w", art: "freundlich und natürlich", sprache: "English (US)" },
     // 22.11.2026 (Inhaber „Freigabe: Mach 100 % komplett fertig, lass nicht offen.“): „Lessac“ (Datensatz nicht kommerziell)
     // ist raus; Kristin (gemeinfrei) ist die englische Standardstimme. Gespeicherte Wahl „lessac“ -> ALTE_KENNUNGEN.
     { id: "kristin", name: "Kristin", geschlecht: "w", art: "ruhig und angenehm", sprache: "English (US)" },
     { id: "alba", name: "Alba", geschlecht: "w", art: "jung und dynamisch", sprache: "English (UK)" },
-    { id: "jenny", name: "Jenny", geschlecht: "w", art: "warm und sympathisch", sprache: "English (UK)" },
-    { id: "ryan", name: "Ryan", geschlecht: "m", art: "freundlich und natürlich", sprache: "English (US)" },
+    { id: "jenny", name: "Jenny (Dioco)", rufname: "Jenny", geschlecht: "w", art: "warm und sympathisch", sprache: "English (UK)" },
     { id: "joe", name: "Joe", geschlecht: "m", art: "jung und dynamisch", sprache: "English (US)" },
     { id: "john", name: "John", geschlecht: "m", art: "professionell und ruhig", sprache: "English (US)" },
-    { id: "norman", name: "Norman", geschlecht: "m", art: "tief und souverän", sprache: "English (US)" },
-    { id: "alan", name: "Alan", geschlecht: "m", art: "warm und sympathisch", sprache: "English (UK)" }
+    { id: "norman", name: "Norman", geschlecht: "m", art: "tief und souverän", sprache: "English (US)" }
   ]
 };
 
@@ -42,7 +40,10 @@ export const STIMMEN = {
 export const STANDARD_STIMME = { de: "thorsten", en: "kristin" };
 
 /** Fruehere Kennungen, die nicht mehr in der Liste stehen: gespeicherte Wahl bleibt gueltig (alt -> neu). */
-export const ALTE_KENNUNGEN = { en: { lessac: "kristin" } };
+export const ALTE_KENNUNGEN = {
+  de: { pavoque: "thorsten", kerstin: "eva", karlsson: "thorsten" },
+  en: { lessac: "kristin", amy: "kristin", ryan: "john", alan: "norman" }
+};
 
 // tempo: Sprechgeschwindigkeit (1 = Modellvorgabe), ausdruck: Lebendigkeit der
 // Betonung (Piper noise_scale). Werte lokal gegen Piper nachgemessen.

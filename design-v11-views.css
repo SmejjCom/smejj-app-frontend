@@ -455,3 +455,8 @@ html:has(#glas-unterseiten-stil) body .view.view:not(#start):not(#code) button:d
   opacity: 0.7;
   cursor: not-allowed;
 }
+/* v1159 (Inhaber-Freigabe 27.11.2026): KI-Modus – Modellnamen („kimi“, „zhipu“) im dunklen Modus
+   lesbar (vorher --premium-soft 44 % ≈ 4,0:1, Soll ≥ 4,5:1). Heller Modus unverändert. */
+html:not([data-mobile-theme="light"]) .model-registry-row div > span {
+  color: rgba(246, 243, 238, 0.62);
+}

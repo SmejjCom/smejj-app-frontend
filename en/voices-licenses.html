@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" class="p-recht">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#101113">
+    <meta name="description" content="Voices and licenses of smejj.com — attribution and licenses of the free text-to-speech voices. Courtesy translation; the German version is binding.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://smejj.com/en/voices-licenses.html">
+    <link rel="alternate" hreflang="de" href="https://smejj.com/stimmen-lizenzen.html">
+    <link rel="alternate" hreflang="en" href="https://smejj.com/en/voices-licenses.html">
+    <title>Voices and licenses – smejj.com</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/static-pages.css">
+  </head>
+  <body>
+    <main>
+      <a class="legal-brand" href="/" aria-label="smejj.com home">
+        <img src="/icons/smejj_icon.svg" alt="smejj.com" width="2000" height="1532">
+      </a>
+      <h1>Voices and licenses</h1>
+
+      <p class="note">
+        This is a courtesy translation for readers who do not speak German. Only the
+        <a href="/stimmen-lizenzen.html" hreflang="de">German version</a> is binding.
+      </p>
+
+      <p>
+        smejj.com reads answers aloud in the chat and in voice mode, and narrates videos.
+        For this we use free voices from the <a href="https://huggingface.co/rhasspy/piper-voices" rel="noopener">piper-voices</a> collection of the Piper project. We only use voices
+        whose own dataset allows commercial use according to the model card or license terms (base models see below). For languages without a suitable free voice, the built-in voice
+        of your device or browser speaks; videos in those languages have no narration.
+        The details come from the model cards of the collection, the datasets’ license files and the linked
+        dataset or paper pages. The notes on adaptation and use are smejj.com’s own statements.
+      </p>
+
+      <h2>Attribution</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Jenny (Dioco)</strong> – the voice “Jenny” from the <a href="https://github.com/dioco-group/jenny-tts-dataset" rel="noopener">Jenny TTS dataset</a> by Dioco; according to the dataset’s license terms commercial use is permitted with the attribution “Jenny (Dioco)” (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/jenny_dioco/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>SIWIS</strong> – “The SIWIS French Speech Synthesis Database”, Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner, Alexandros Lazaridis; University of Edinburgh, School of Informatics, The Centre for Speech Technology Research (2017), DOI 10.7488/ds/1705 (<a href="https://datashare.is.ed.ac.uk/handle/10283/2353" rel="noopener">DataShare page</a>); license <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> according to the <a href="https://datashare.ed.ac.uk/server/api/core/bitstreams/a15e775d-abd6-496f-815b-68d3a9229e90/content" rel="noopener">dataset README</a> and the model card (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>Alba</strong> – “Alba speech corpus”, Cassia Valentini-Botinhao, Junichi Yamagishi; University of Edinburgh (2019), DOI 10.7488/ds/2506 (<a href="https://datashare.ed.ac.uk/handle/10283/3270" rel="noopener">DataShare page</a>); license <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> according to the dataset’s <a href="https://datashare.ed.ac.uk/server/api/core/bitstreams/ca0b398a-635c-48cd-b85a-beb6f8401e0d/content" rel="noopener">license file (license_text.txt)</a> and the model card (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/alba/medium/MODEL_CARD" rel="noopener">model card</a>). The license file prohibits any use derogatory to the voice talent.</li>
+          <li><strong>Google (Bengali)</strong> – “High quality TTS data for Bengali languages” (<a href="https://www.openslr.org/37/" rel="noopener">OpenSLR SLR37</a>), collected by Google; “Copyright 2015, 2016, 2017, 2018 Google, Inc.” (<a href="https://www.openslr.org/resources/37/README.txt" rel="noopener">dataset README</a>); license <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; plus data from <a href="http://festvox.org/cmu_indic/index.html" rel="noopener">http://festvox.org/cmu_indic/index.html</a> (license: CMU license, full text below; <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/bn/bn_BD/google/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+        </ul>
+      </div>
+
+      <h2>Further provenance</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Hi-Fi TTS</strong> – “Hi-Fi Multi-Speaker English TTS Dataset (Hi-Fi TTS)”, Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg, Yang Zhang (2021, <a href="https://arxiv.org/abs/2104.01497" rel="noopener">arXiv:2104.01497</a>, <a href="https://www.openslr.org/109/" rel="noopener">OpenSLR SLR109</a>); license <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, NVIDIA Corporation according to the “hifi_tts_92” model card. From it the base model “hifi_tts_92” (voice of Cori Samuel, Hi-Fi TTS reader 92; <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/hifi_tts_92/medium/MODEL_CARD" rel="noopener">model card</a>), from which Alba, Jenny, Siwis, Faber, Paola and Google (Bengali) were fine-tuned.</li>
+          <li><strong>M-AILABS</strong> – Copyright (c) 2017-2019 by the original creators @ M-AILABS (<a href="https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/" rel="noopener">M-AILABS Speech Dataset</a>; license section of the dataset page, <a href="https://web.archive.org/web/20231230011715/https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/" rel="noopener">archived copy</a>, and <a href="https://github.com/MycroftAI/mimic3-voices/blob/master/voices/de_DE/m-ailabs_low/LICENSE" rel="noopener">license file in mimic3-voices</a>: use including commercial use permitted).</li>
+        </ul>
+      </div>
+      <p>
+        The voice models were trained from these datasets (adaptation of the datasets); smejj.com uses the models
+        unmodified. According to the model cards, several voices were fine-tuned from base models: from “hifi_tts_92”
+        (see above), from “rdh” (nl_BE, CC0) and John from Kristin. For Arabic we currently use no Piper voice
+        (device voice; Arabic videos without narration) until a voice with a clear commercial license is found.
+      </p>
+
+      <h2>German</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Thorsten</strong> (de_DE-thorsten-medium) – dataset <a href="https://github.com/thorstenMueller/Thorsten-Voice" rel="noopener">Thorsten-Voice</a>, license <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>Eva</strong> (de_DE-eva_k-x_low) and <strong>Ramona</strong> (de_DE-ramona-low) – dataset <a href="https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/" rel="noopener">M-AILABS Speech Dataset</a>, M-AILABS’ own license, see further provenance (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/eva_k/x_low/MODEL_CARD" rel="noopener">model card</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/ramona/low/MODEL_CARD" rel="noopener">model card</a>).</li>
+        </ul>
+      </div>
+
+      <h2>English</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Kristin</strong> (en_US-kristin-medium), <strong>John</strong> (en_US-john-medium) and <strong>Norman</strong> (en_US-norman-medium) – recordings from <a href="https://librivox.org" rel="noopener">LibriVox</a>, public domain; training details at <a href="https://brycebeattie.com/files/tts/" rel="noopener">brycebeattie.com/files/tts</a> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/kristin/medium/MODEL_CARD" rel="noopener">model card</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/john/medium/MODEL_CARD" rel="noopener">model card</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/norman/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>Joe</strong> (en_US-joe-medium) – dataset <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice voice-datasets</a>, license <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/joe/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>Alba</strong> (en_GB-alba-medium) – see attribution, license <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</li>
+          <li><strong>Jenny (Dioco)</strong> (en_GB-jenny_dioco-medium) – see attribution.</li>
+        </ul>
+      </div>
+
+      <h2>Other languages</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Spanish</strong>: Davefx (es_ES-davefx-medium) – dataset <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice voice-datasets</a>, license <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>French</strong>: Siwis (fr_FR-siwis-medium) – see attribution, license <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</li>
+          <li><strong>Portuguese (Brazil)</strong>: Faber (pt_BR-faber-medium) – dataset <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice voice-datasets</a>, license <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>Italian</strong>: Paola (it_IT-paola-medium) – dataset <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice voice-datasets</a>, license <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/it/it_IT/paola/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+          <li><strong>Bengali</strong>: Google (bn_BD-google-medium) – see attribution, license <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> and CMU license.</li>
+          <li><strong>Russian</strong>: Denis (ru_RU-denis-medium) – dataset <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice voice-datasets</a>, license <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/denis/medium/MODEL_CARD" rel="noopener">model card</a>).</li>
+        </ul>
+      </div>
+
+      <h2>CMU license (full text from the model card)</h2>
+      <div class="card">
+        <p lang="en">Language Technologies Institute<br>
+          Carnegie Mellon University<br>
+          Copyright (c) 2009-2017<br>
+          All Rights Reserved.<br>
+          Permission is hereby granted, free of charge, to use and distribute<br>
+          this data, software and its documentation without restriction, including<br>
+          without limitation the rights to use, copy, modify, merge, publish,<br>
+          distribute, sublicense, and/or sell copies of this work, and to<br>
+          permit persons to whom this work is furnished to do so, subject to<br>
+          the following conditions:<br>
+          1. The code must retain the above copyright notice, this list of<br>
+          conditions and the following disclaimer.<br>
+          2. Any modifications must be clearly marked as such.<br>
+          3. Original authors&#x27; names are not deleted.<br>
+          4. The authors&#x27; names are not used to endorse or promote products<br>
+          derived from this software without specific prior written<br>
+          permission.<br>
+          CARNEGIE MELLON UNIVERSITY AND THE CONTRIBUTORS TO THIS WORK<br>
+          DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING<br>
+          ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT<br>
+          SHALL CARNEGIE MELLON UNIVERSITY NOR THE CONTRIBUTORS BE LIABLE<br>
+          FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES<br>
+          WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN<br>
+          AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,<br>
+          ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF<br>
+          THIS SOFTWARE.</p>
+      </div>
+
+      <footer>
+        <a href="/">Home</a>
+        <a href="/en/legal-notice.html">Legal notice</a>
+        <a href="/en/privacy.html">Privacy policy</a>
+        <a href="/stimmen-lizenzen.html" hreflang="de">Deutsch</a>
+        <a href="/en/support.html">Help</a>
+      </footer>
+    </main>
+  </body>
+</html>
